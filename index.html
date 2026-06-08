@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>黉韵砖纹 · 掌纹交互砖雕｜陈慈黉故居</title>
+  <meta name="description" content="扫码启动的摄像头手势交互 H5：浏览陈慈黉故居六款经典地砖原图与艺术二创，抬手让纹样化作粒子随指尖游走，摆掌拼接旋转，张手复原。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- 顶部进度脉络条 -->
+  <div id="phase-rail" aria-hidden="true"></div>
+
+  <!-- ============ 页面 1：扫码落地 · 纹样介绍 ============ -->
+  <section class="screen" id="screen-intro" data-active="true">
+    <header class="intro-hero">
+      <div class="hero-kicker">陈慈黉古建砖雕 · 掌纹交互</div>
+      <h1 class="hero-title">黉韵砖纹</h1>
+      <p class="hero-sub">一砖藏吉纹，抬手启古韵，以掌心操控百年砖纹变幻。</p>
+      <div class="hero-scroll">向下滑动浏览六款经典地砖 ↓</div>
+    </header>
+
+    <main id="pattern-list" class="pattern-list"><!-- JS 注入六款纹样 --></main>
+
+    <section class="narrative" id="narrative"><!-- JS 注入文化脉络 --></section>
+
+    <footer class="intro-foot">
+      <p>素材整理自《六个地砖纹样及对应的小材料》｜部分文案可能由 AI 生成</p>
+    </footer>
+  </section>
+
+  <!-- ============ 页面 2：摄像头授权 / 校准 ============ -->
+  <section class="screen overlay-screen" id="screen-camera">
+    <div class="cam-stage">
+      <video id="cam-video" playsinline muted></video>
+      <canvas id="cam-overlay"></canvas>
+      <div class="cam-ring" id="cam-ring">
+        <svg viewBox="0 0 200 200" class="ring-svg">
+          <circle class="ring-track" cx="100" cy="100" r="92" />
+          <circle class="ring-progress" id="ring-progress" cx="100" cy="100" r="92" />
+        </svg>
+        <div class="cam-hint" id="cam-hint">请将手掌置于画面中心</div>
+      </div>
+      <div class="cam-topbar">
+        <button class="ghost-btn" id="cam-back">← 返回图文</button>
+        <div class="cam-target" id="cam-target">纹样</div>
+      </div>
+    </div>
+
+    <!-- 授权前的引导卡 -->
+    <div class="auth-card" id="auth-card">
+      <div class="auth-icon">✋</div>
+      <h2>开启掌间粒子交互</h2>
+      <p>需要使用摄像头识别你的手势，画面仅在本机处理，不会上传。</p>
+      <button class="primary-btn" id="auth-allow">允许并开启</button>
+      <button class="ghost-btn" id="auth-deny">仅浏览图文</button>
+    </div>
+  </section>
+
+  <!-- ============ 页面 3：粒子手势交互 ============ -->
+  <section class="screen overlay-screen" id="screen-particle">
+    <img id="particle-bg" class="particle-bg" alt="" aria-hidden="true" />
+    <canvas id="particle-canvas"></canvas>
+
+    <div class="pi-topbar">
+      <button class="ghost-btn" id="pi-back">← 返回介绍</button>
+      <div class="pi-name" id="pi-name">纹样名称</div>
+      <button class="ghost-btn" id="pi-switch">下一款 →</button>
+    </div>
+
+    <!-- 右下角摄像头小窗 -->
+    <div class="cam-pip" id="cam-pip">
+      <video id="pip-video" playsinline muted></video>
+      <canvas id="pip-overlay"></canvas>
+      <div class="pip-gesture" id="pip-gesture">—</div>
+    </div>
+
+    <!-- 手势提示 -->
+    <div class="gesture-guide" id="gesture-guide">
+      <div class="gg-item" data-g="scatter"><span>☝️</span>手指前伸 · 粒子散开</div>
+      <div class="gg-item" data-g="swing"><span>👋</span>左右摆掌 · 聚合旋转</div>
+      <div class="gg-item" data-g="restore"><span>🖐️</span>五指张开 · 复原纹样</div>
+    </div>
+
+    <!-- 无摄像头 / 鼠标模式提示 -->
+    <div class="mouse-hint" id="mouse-hint">无摄像头模式：移动鼠标散开粒子，按住拖动聚合，松开复原</div>
+  </section>
+
+  <!-- MediaPipe Tasks Vision（CDN，按需加载，失败自动降级为鼠标模式） -->
+  <script src="patterns.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
